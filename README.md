@@ -1,56 +1,94 @@
-# Welcome to your Expo app 👋
+# AGEWISE
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Discover Your Generation. Understand Your Journey.**
 
-## Get started
+AGEWISE is a React Native & Expo mobile application built with a **minimal white and blue** design system that turns a user's Date of Birth into an accurate, research-informed age, generation, life-stage, and personal decision-making experience—processed 100% locally on-device with no sign-up or backend required.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## Key Features
 
-2. Start the app
+- **Calendar-Accurate Age Engine** — Strict calendar validation (leap years, invalid month/day counts, future-date rejection) and exact age calculation (`years`, `months`, `days`), total days lived, and next-birthday countdown.
+- **Configurable Generation Taxonomy** — Working demographic boundaries (`Silent Generation` 1928–1945 through projected `Generation Beta` 2025–2039, plus pre-1928 support) with automatic ±2 year boundary/cusp proximity notes.
+- **Independent Life-Stage Classification** — Separate 8-stage lifespan model (`0–12 Childhood` through `75+ Senior Years`) with age-appropriate, family-oriented guidance automatically enabled for children.
+- **Balanced Insights & Transparency** — Every section labels its source basis (*Demographic Research*, *Broad Cohort Observation*, *Editorial Guidance*, or *Personalized to Your Answers*) and avoids treating stereotypes as personality verdicts.
+- **7-Pillar Personalized Tips & Checkable Next Steps** — Filterable guidance across Career, Education, Financial Awareness, Technology, Personal Development, Relationships, and Health, plus interactive immediate actions.
+- **Decision-Making Assistant** — Optional 4-question reflection (goals, focus area, target skill, biggest challenge) generating a tailored action blueprint.
+- **Dedicated About & Methodology Tab** — Developer profile for **Syed Amir Hayat Kakakhel** alongside the full working birth-year table and clickable citations (Pew Research Center, U.S. Census Bureau, APA, McCrindle Research).
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## Generation Classification Reference
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Generation | Working Birth Years |
+| --- | --- |
+| Silent Generation | 1928–1945 |
+| Baby Boomers | 1946–1964 |
+| Generation X | 1965–1980 |
+| Millennials / Gen Y | 1981–1996 |
+| Generation Z | 1997–2012 |
+| Generation Alpha | 2013–2024 |
+| Generation Beta | 2025–2039 *(projected)* |
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## Tech Stack
 
-When you're ready, run:
+- **Framework:** Expo SDK 58, React Native 0.88, React 19, TypeScript
+- **Navigation:** Expo Router (file-based typed routes & native tabs)
+- **Animations & Icons:** `react-native-reanimated`, `expo-symbols`, `expo-web-browser`
+- **Build & Distribution:** EAS Build (`preview` profile configured for standalone signed Android Release `.apk`)
+
+---
+
+## Getting Started
 
 ```bash
-npm run reset-project
+# Install dependencies
+npm install
+
+# Run in Expo Go
+npx expo start --go
+
+# Typecheck & lint
+npx tsc --noEmit
+npx expo lint
+
+# Build a standalone Android Release APK via EAS
+npx eas-cli@latest build --platform android --profile preview
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+---
 
-### Other setup steps
+## Project Structure
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```text
+src/
+  app/
+    _layout.tsx          # Root theme provider & tab layout
+    index.tsx            # AGEWISE discovery home screen
+    about.tsx            # Developer profile & research methodology screen
+  components/
+    agewise/             # Reusable minimal white-and-blue UI components
+    app-tabs.tsx         # Native bottom tab navigation (Discover / About)
+    app-tabs.web.tsx     # Web navigation bar
+  constants/
+    minimal-theme.ts     # Minimal white with blue accent palette tokens
+  data/
+    generations.ts       # Configurable cohorts, themes & research sources
+    life-stages.ts       # 8 life stages & 7-pillar guidance
+    recommendations.ts   # Tip composition & Decision-Making Assistant engine
+    developer.ts         # Developer profile metadata
+  types/
+    agewise.ts           # Core TypeScript interfaces
+  utils/
+    age-engine.ts        # Exact calendar math, validation & cusp detection
+```
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## Developer
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Syed Amir Hayat Kakakhel**
+Software Engineer | Full-Stack Developer | Lecturer | AI Enthusiast
+*Building software, exploring intelligent technologies, and sharing knowledge.*
